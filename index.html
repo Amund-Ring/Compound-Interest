@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+  <meta charset="UTF-8" />
+  <title>Investeringskalkulator</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <div class="content">
+      <!-- Header -->
+      <header class="header-row">
+        <div class="title">
+          <h1><span class="emoji">📈</span> Investeringskalkulator</h1>
+          <p>
+            Se hvordan pengene dine kan vokse over tid med månedlig sparing og forventet avkastning.
+          </p>
+        </div>
+        <div class="chip">
+          <span class="chip-dot"></span>
+          Langsiktig sparing
+        </div>
+      </header>
+
+      <!-- Summary text -->
+      <section class="summary-bar">
+        <span>
+          Simuler avkastning med <strong>månedlig innbetaling</strong>,
+          <strong>startbeløp</strong> og <strong>forventet årlig avkastning</strong>.
+        </span>
+        <div class="goal-chip">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M9 11l2 2 4-4" stroke="#16a34a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="12" cy="12" r="8" stroke="#16a34a" stroke-width="1.6"/>
+          </svg>
+          Juster tallene og finn ditt mål
+        </div>
+      </section>
+
+      <!-- Progress -->
+      <section class="progress-wrapper">
+        <div class="progress-row">
+          <div class="progress-label">
+            Estimert måloppnåelse etter valgt periode
+          </div>
+          <div class="progress-years" id="progressYearsLabel">0 år</div>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+      </section>
+
+      <!-- Inputs + Result tiles -->
+      <main class="layout">
+        <!-- Settings -->
+        <section class="card card-settings">
+          <div class="card-header">
+            <h2>Innstillinger</h2>
+            <small>Alle tall i norske kroner (kr)</small>
+          </div>
+
+          <div class="settings-grid">
+            <!-- Startbeløp -->
+            <div class="form-field">
+              <div class="field-header">
+                <label for="startAmount">Startbeløp</label>
+                <span class="hint">Det du har i dag</span>
+              </div>
+              <div class="input-wrapper">
+                <span class="prefix">kr</span>
+                <input id="startAmount" type="number" min="0" step="1000" value="0" />
+              </div>
+              <div class="range-row">
+                <input id="startRange" type="range" min="0" max="200000" step="1000" />
+                <span id="startRangeLabel">0 kr</span>
+              </div>
+            </div>
+
+            <!-- Månedlig sparing -->
+            <div class="form-field">
+              <div class="field-header">
+                <label for="monthly">Månedlig sparing</label>
+                <span class="hint">Beløp du setter inn hver måned</span>
+              </div>
+              <div class="input-wrapper">
+                <span class="prefix">kr</span>
+                <input id="monthly" type="number" min="0" step="100" value="3000" />
+              </div>
+              <div class="range-row">
+                <input id="monthlyRange" type="range" min="0" max="20000" step="500" />
+                <span id="monthlyRangeLabel">3 000 kr</span>
+              </div>
+            </div>
+
+            <!-- Årlig avkastning -->
+            <div class="form-field">
+              <div class="field-header">
+                <label for="rate">Forventet årlig avkastning</label>
+                <span class="hint">Før skatt</span>
+              </div>
+              <div class="input-wrapper">
+                <input id="rate" type="number" step="0.1" value="8" />
+                <span class="suffix">% pr år</span>
+              </div>
+              <div class="range-row">
+                <input id="rateRange" type="range" min="0" max="15" step="0.1" />
+                <span id="rateRangeLabel">8 %</span>
+              </div>
+            </div>
+
+            <!-- Sparehorisont -->
+            <div class="form-field">
+              <div class="field-header">
+                <label for="years">Sparehorisont</label>
+                <span class="hint">Hvor lenge skal du spare?</span>
+              </div>
+              <div class="input-wrapper">
+                <input id="years" type="number" min="1" max="40" step="1" value="10" />
+                <span class="suffix">år</span>
+              </div>
+              <div class="range-row">
+                <input id="yearsRange" type="range" min="1" max="40" value="10" />
+                <span id="yearsRangeLabel">10 år</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Presets -->
+            <div class="pill-group">
+            <span class="pill-label">Snarvalg:</span>
+            <div class="pill-row" id="presetButtons">
+                <button type="button" class="pill" data-monthly="500" data-years="10">500 kr/mnd · 10 år</button>
+                <button type="button" class="pill active" data-monthly="1000" data-years="10">1 000 kr/mnd · 10 år</button>
+                <button type="button" class="pill" data-monthly="3000" data-years="10">3 000 kr/mnd · 10 år</button>
+                <button type="button" class="pill" data-monthly="8000" data-years="10">8 000 kr/mnd · 10 år</button>
+            </div>
+            </div>
+
+
+          <p class="subnote">
+            Eksempelet er forenklet og basert på jevn avkastning hver måned. Faktisk avkastning vil variere, og historisk avkastning er ingen garanti for fremtidig avkastning.
+          </p>
+        </section>
+
+        <!-- Result summary -->
+        <section class="card card-results">
+          <div class="card-header">
+            <h2>Resultat</h2>
+            <small id="resultPeriodLabel">Etter 10 år</small>
+          </div>
+
+          <div class="stats-grid">
+            <div class="stat-tile">
+              <div class="stat-label">Total verdi</div>
+              <div class="stat-value" id="totalValue">–</div>
+              <div class="stat-sub">
+                <span class="tiny-dot dot-green"></span>
+                <span id="growthPercentLabel">0 % vekst</span>
+              </div>
+            </div>
+            <div class="stat-tile">
+              <div class="stat-label">Totalt spart (innbetalt)</div>
+              <div class="stat-value" id="totalDeposited">–</div>
+              <div class="stat-sub">
+                <span class="tiny-dot dot-blue"></span>
+                <span id="depositedLabel">Start + månedlige innskudd</span>
+              </div>
+            </div>
+            <div class="stat-tile">
+              <div class="stat-label">Total avkastning</div>
+              <div class="stat-value" id="totalReturn">–</div>
+              <div class="stat-sub" id="returnSub">
+                <span class="tiny-dot dot-gray"></span>
+                <span id="returnLabel">Avkastning over perioden</span>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <!-- Full-width chart -->
+      <section class="card card-chart">
+        <div class="card-header">
+          <h2>Utvikling over tid</h2>
+          <small id="chartPeriodLabel">0–10 år</small>
+        </div>
+
+        <div class="legend-row">
+          <div class="legend">
+            <div class="legend-item">
+              <span class="tiny-dot dot-blue"></span>
+              <span>Innbetalt beløp</span>
+            </div>
+            <div class="legend-item">
+              <span class="tiny-dot dot-green"></span>
+              <span>Verdi med avkastning</span>
+            </div>
+          </div>
+          <div class="legend-range">
+            <span id="chartHorizonLabel">0–10 år</span>
+          </div>
+        </div>
+
+        <div class="chart-wrapper">
+          <canvas id="chartCanvas"></canvas>
+        </div>
+
+        <p class="disclaimer">
+          Tallene er før skatt og basert på en flat, årlig gjennomsnittlig avkastning som fordeles likt hver måned.
+          Avkastningen i aksjemarkedet kan svinge betydelig fra år til år.
+        </p>
+      </section>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
